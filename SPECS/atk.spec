@@ -4,7 +4,7 @@
 Summary: Interfaces for accessibility support
 Name: atk
 Version: 2.8.0
-Release: 2%{?dist}
+Release: 4%{?dist}
 License: LGPLv2+
 Group: System Environment/Libraries
 #VCS: git:git://git.gnome.org/atk
@@ -71,6 +71,12 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_datadir}/gir-1.0
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.8.0-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.8.0-3
+- Mass rebuild 2013-12-27
+
 * Fri Jul 12 2013 Matthias Clasen <mclasen@redhat.com> - 2.8.0-2
 - Fix an off-by-one error in role names that breaks lsb tests
 
