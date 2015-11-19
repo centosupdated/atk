@@ -3,19 +3,14 @@
 
 Summary: Interfaces for accessibility support
 Name: atk
-Version: 2.8.0
-Release: 4%{?dist}
+Version: 2.14.0
+Release: 1%{?dist}
 License: LGPLv2+
 Group: System Environment/Libraries
 #VCS: git:git://git.gnome.org/atk
-Source: http://download.gnome.org/sources/atk/2.8/atk-%{version}.tar.xz
+Source: http://download.gnome.org/sources/atk/2.14/atk-%{version}.tar.xz
 URL: http://developer.gnome.org/platform-overview/stable/atk
-
-# upstream fix
-Patch0: 0001-Fix-an-off-by-one-in-role-names.patch
-
 BuildRequires: glib2-devel >= %{glib2_version}
-BuildRequires: gnome-doc-utils
 BuildRequires: gettext
 BuildRequires: gobject-introspection-devel >= %{gobject_introspection_version}
 # Bootstrap requirements
@@ -31,7 +26,7 @@ devices.
 %package devel
 Summary: Development files for the ATK accessibility toolkit
 Group: Development/Libraries
-Requires: %{name} = %{version}-%{release}
+Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 This package includes libraries, header files, and developer documentation
@@ -39,7 +34,6 @@ needed for development of applications or toolkits which use ATK.
 
 %prep
 %setup -q
-%patch0 -p1
 
 %build
 (if ! test -x configure; then NOCONFIGURE=1 ./autogen.sh; CONFIGFLAGS=--enable-gtk-doc; fi;
@@ -71,6 +65,10 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_datadir}/gir-1.0
 
 %changelog
+* Mon Sep 22 2014 Kalev Lember <kalevlember@gmail.com> - 2.14.0-1
+- Update to 2.14.0
+- Resolves: #1174433
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.8.0-4
 - Mass rebuild 2014-01-24
 
