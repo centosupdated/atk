@@ -1,15 +1,18 @@
 %define glib2_version 2.31.2
 %define gobject_introspection_version 0.9.6
 
-Summary: Interfaces for accessibility support
 Name: atk
-Version: 2.14.0
-Release: 1%{?dist}
+Version: 2.22.0
+Release: 3%{?dist}
+Summary: Interfaces for accessibility support
+
 License: LGPLv2+
-Group: System Environment/Libraries
-#VCS: git:git://git.gnome.org/atk
-Source: http://download.gnome.org/sources/atk/2.14/atk-%{version}.tar.xz
 URL: http://developer.gnome.org/platform-overview/stable/atk
+Source0: http://download.gnome.org/sources/atk/2.22/atk-%{version}.tar.xz
+
+Patch01: atk-use-after-free.patch
+Patch02: atk-invalid-unref.patch
+
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gettext
 BuildRequires: gobject-introspection-devel >= %{gobject_introspection_version}
@@ -25,7 +28,6 @@ devices.
 
 %package devel
 Summary: Development files for the ATK accessibility toolkit
-Group: Development/Libraries
 Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
@@ -34,6 +36,8 @@ needed for development of applications or toolkits which use ATK.
 
 %prep
 %setup -q
+%patch01 -p1 -b .use-after-free
+%patch02 -p1 -b .invalid-unref
 
 %build
 (if ! test -x configure; then NOCONFIGURE=1 ./autogen.sh; CONFIGFLAGS=--enable-gtk-doc; fi;
@@ -41,7 +45,7 @@ needed for development of applications or toolkits which use ATK.
 make %{?_smp_mflags}
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+%make_install
 
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 
@@ -53,7 +57,8 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 
 
 %files -f atk10.lang
-%doc README AUTHORS COPYING NEWS
+%license COPYING
+%doc README AUTHORS NEWS
 %{_libdir}/libatk-1.0.so.*
 %{_libdir}/girepository-1.0
 
@@ -65,6 +70,18 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_datadir}/gir-1.0
 
 %changelog
+* Wed May 31 2017 Milan Crha <mcrha@redhat.com> - 2.22.0-3
+- Add patch to fix invalid unref at atk_gobject_accessible_object_gone_cb()
+- Resolves: #1457206
+
+* Tue May 23 2017 Milan Crha <mcrha@redhat.com> - 2.22.0-2
+- Add patch to fix crash under atk_gobject_accessible_dispose()
+- Resolves: #1444405
+
+* Mon Sep 19 2016 Kalev Lember <klember@redhat.com> - 2.22.0-1
+- Update to 2.22.0
+- Resolves: #1386807
+
 * Mon Sep 22 2014 Kalev Lember <kalevlember@gmail.com> - 2.14.0-1
 - Update to 2.14.0
 - Resolves: #1174433
