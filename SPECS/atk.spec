@@ -3,14 +3,12 @@
 
 Name: atk
 Version: 2.28.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Interfaces for accessibility support
 
 License: LGPLv2+
 URL: http://developer.gnome.org/platform-overview/stable/atk
 Source0: http://download.gnome.org/sources/atk/2.28/atk-%{version}.tar.xz
-
-Patch02: atk-invalid-unref.patch
 
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gettext
@@ -33,7 +31,6 @@ needed for development of applications or toolkits which use ATK.
 
 %prep
 %setup -q
-%patch02 -p1 -b .invalid-unref
 
 %build
 %configure
@@ -64,6 +61,10 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_datadir}/gir-1.0
 
 %changelog
+* Wed Sep 18 2019 Milan Crha <mcrha@redhat.com> - 2.28.1-2
+- Remove patch to fix invalid unref at atk_gobject_accessible_object_gone_cb()
+- Resolves: #1753123
+
 * Tue Mar 13 2018 Kalev Lember <klember@redhat.com> - 2.28.1-1
 - Update to 2.28.1
 - Resolves: #1567158
